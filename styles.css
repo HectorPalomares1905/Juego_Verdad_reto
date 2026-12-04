@@ -1,0 +1,374 @@
+/* =========================================================
+   VERDAD O RETO · Ruleta
+   Estilos generales
+   ========================================================= */
+
+:root {
+  --font-display: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ink: #f7f3ff;
+  --muted: rgba(240, 234, 255, 0.58);
+  --gold: #ffd60a;
+  --coral: #ff5d6c;
+  --mint: #4ee1c1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  color: var(--ink);
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(91, 75, 219, 0.38) 0%, rgba(91, 75, 219, 0) 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(255, 77, 109, 0.18) 0%, rgba(255, 77, 109, 0) 60%),
+    linear-gradient(165deg, #07051a 0%, #120b28 48%, #1c1038 100%);
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================================
+   Estructura principal
+   ========================================================= */
+
+.app {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: clamp(16px, 3vh, 36px) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(10px, 1.8vh, 18px);
+}
+
+/* =========================================================
+   Encabezado
+   ========================================================= */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.eyebrow {
+  margin: 0;
+  padding-left: 0.38em;
+  font-size: clamp(0.62rem, 1.6vmin, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.92;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vmin, 3.4rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  background: linear-gradient(180deg, #ffffff 25%, #d6ccf4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(91, 75, 219, 0.45));
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  max-width: 34ch;
+  font-size: clamp(0.85rem, 2vmin, 1rem);
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Ruleta
+   ========================================================= */
+
+.wheel-stage {
+  position: relative;
+  width: clamp(250px, min(82vmin, 55vh), 540px);
+  aspect-ratio: 1 / 1;
+  margin-top: clamp(24px, 5.5vmin, 54px);
+}
+
+/* Sombra estática detrás de la ruleta (no se recalcula al girar) */
+.wheel-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 34px 60px rgba(3, 1, 14, 0.55),
+    0 10px 22px rgba(3, 1, 14, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+  z-index: 0;
+}
+
+/* Flecha superior apuntando hacia abajo */
+.pointer {
+  position: absolute;
+  left: 50%;
+  top: -9.5%;
+  z-index: 4;
+  width: 9%;
+  height: 16%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffffff 0%, #ffe3e9 48%, #ffafbe 100%);
+  clip-path: polygon(50% 100%, 100% 38%, 64% 38%, 64% 0, 36% 0, 36% 38%, 0 38%);
+  filter: drop-shadow(0 10px 12px rgba(4, 2, 16, 0.5));
+}
+
+.wheel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: rotate(0deg);
+  will-change: transform;
+  touch-action: manipulation;
+}
+
+.wheel canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* Centro de la ruleta */
+.wheel__hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 21%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffff 0%, #f4f0fb 45%, #cfc6e2 100%);
+  box-shadow:
+    0 10px 20px rgba(8, 4, 26, 0.45),
+    inset 0 -4px 10px rgba(92, 72, 140, 0.25),
+    inset 0 3px 6px #ffffff,
+    0 0 0 5px rgba(255, 255, 255, 0.95),
+    0 0 0 7px rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.wheel__hub::after {
+  content: "";
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffe066 0%, #ff9f1c 65%, #e63946 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   Resultado
+   ========================================================= */
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: clamp(66px, 9vh, 84px);
+}
+
+.result__label {
+  padding-left: 0.3em;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.result__word {
+  padding-left: 0.1em;
+  font-size: clamp(1.45rem, 4.4vmin, 2.15rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: rgba(247, 243, 255, 0.22);
+  transition: color 0.25s ease;
+}
+
+.result__word.verdad {
+  color: var(--mint);
+  text-shadow: 0 0 26px rgba(78, 225, 193, 0.45);
+}
+
+.result__word.reto {
+  color: #ff8a63;
+  text-shadow: 0 0 26px rgba(255, 122, 89, 0.45);
+}
+
+.result__word.is-popping {
+  animation: pop-in 0.55s cubic-bezier(0.18, 1.65, 0.42, 1) both;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   Botón Jugar
+   ========================================================= */
+
+.play-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: clamp(178px, 26vmin, 214px);
+  padding: clamp(14px, 2vh, 18px) 40px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: clamp(0.92rem, 1.9vmin, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2a0712;
+  background: linear-gradient(135deg, #ffe066 0%, #ffb03a 42%, #ff5d6c 100%);
+  box-shadow:
+    0 16px 34px -10px rgba(255, 93, 108, 0.65),
+    0 6px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.play-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 22px 42px -12px rgba(255, 93, 108, 0.75),
+    0 8px 18px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.play-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+.play-btn:focus-visible {
+  outline: 3px solid rgba(255, 214, 10, 0.7);
+  outline-offset: 4px;
+}
+
+.play-btn:disabled {
+  cursor: progress;
+  filter: saturate(0.55) brightness(0.85);
+  transform: none;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+.play-btn__icon {
+  font-size: 0.78em;
+  transform: translateY(1px);
+}
+
+/* =========================================================
+   Confeti
+   ========================================================= */
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti__piece {
+  position: absolute;
+  top: -16px;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.22, 0.62, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), 108vh, 0) rotate(var(--spin, 360deg));
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   Ajustes para pantallas bajas o pequeñas
+   ========================================================= */
+
+@media (max-height: 640px) {
+  .wheel-stage {
+    margin-top: 18px;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .result {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .play-btn {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
+  .result__word.is-popping {
+    animation: none;
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0820">
+  <title>Verdad o Reto · Ruleta</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <p class="eyebrow">El juego de la noche</p>
+      <h1>Verdad o Reto</h1>
+      <p class="subtitle">Gira la ruleta y deja que el azar decida.</p>
+    </header>
+
+    <section class="wheel-stage">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel" id="wheel">
+        <canvas id="wheelCanvas" width="1200" height="1200" role="img"
+                aria-label="Ruleta de diez secciones con las palabras verdad y reto"></canvas>
+        <div class="wheel__hub" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="result" aria-live="polite">
+      <span class="result__label">Resultado</span>
+      <span class="result__word" id="resultWord">—</span>
+    </div>
+
+    <button class="play-btn" id="playBtn" type="button">
+      <span class="play-btn__icon" aria-hidden="true">▶</span>
+      <span class="play-btn__text">Jugar</span>
+    </button>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
